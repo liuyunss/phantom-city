@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>幻影城市 Phantom City</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 3D画布容器 -->
+  <div id="canvas-container"></div>
+
+  <!-- 顶部标题栏 -->
+  <header id="header">
+    <h1 class="glitch" data-text="PHANTOM CITY">PHANTOM CITY</h1>
+    <p class="subtitle">粒子城市可视化引擎</p>
+  </header>
+
+  <!-- 左侧控制面板 -->
+  <aside id="panel">
+    <div class="panel-section">
+      <h3>🏙️ 城市模板</h3>
+      <button id="btn-cyberpunk" class="ctrl-btn active">赛博朋克</button>
+      <button id="btn-downtown" class="ctrl-btn">金融中心</button>
+      <button id="btn-futuristic" class="ctrl-btn">未来都市</button>
+    </div>
+
+    <div class="panel-section">
+      <h3>📤 图片生成城市</h3>
+      <label class="upload-area" id="upload-area">
+        <input type="file" id="file-input" accept="image/*" hidden>
+        <span class="upload-icon">📷</span>
+        <span class="upload-text">拖拽或点击上传城市剪影图</span>
+        <span class="upload-hint">亮度映射为高度，颜色映射为粒子颜色</span>
+      </label>
+      <div id="preview-container" class="preview-container hidden">
+        <img id="preview-img" src="" alt="预览">
+        <button id="btn-generate" class="ctrl-btn generate">⚡ 生成粒子城市</button>
+        <button id="btn-reset" class="ctrl-btn reset">✕ 重置</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h3>⚙️ 参数调节</h3>
+      <label class="slider-group">
+        粒子密度
+        <input type="range" id="slider-density" min="5" max="50" value="20">
+        <span id="val-density">20</span>
+      </label>
+      <label class="slider-group">
+        闪烁速度
+        <input type="range" id="slider-flash" min="1" max="20" value="8">
+        <span id="val-flash">8</span>
+      </label>
+      <label class="slider-group">
+        粒子大小
+        <input type="range" id="slider-size" min="1" max="8" value="3">
+        <span id="val-size">3</span>
+      </label>
+    </div>
+  </aside>
+
+  <!-- 信息卡片（点击建筑时显示） -->
+  <div id="info-card" class="info-card hidden">
+    <div class="info-card-header">
+      <h3 id="info-name">建筑信息</h3>
+      <button id="info-close">✕</button>
+    </div>
+    <div class="info-card-body">
+      <p id="info-desc">描述信息</p>
+      <div class="info-stats">
+        <div class="stat">
+          <span class="stat-label">粒子数</span>
+          <span class="stat-value" id="info-particles">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">高度</span>
+          <span class="stat-value" id="info-height">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">类型</span>
+          <span class="stat-value" id="info-type">-</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部状态栏 -->
+  <footer id="footer">
+    <span id="fps-counter">FPS: --</span>
+    <span id="particle-count">粒子: --</span>
+    <span id="mode-label">模式: 赛博朋克城市</span>
+  </footer>
+
+  <!-- 加载遮罩 -->
+  <div id="loader" class="loader">
+    <div class="loader-spinner"></div>
+    <p>正在构建幻影城市...</p>
+  </div>
+
+  <!-- Three.js 从 CDN 加载 -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+
+  <!-- 项目脚本 -->
+  <script src="js/particles.js"></script>
+  <script src="js/imageProcessor.js"></script>
+  <script src="js/city3d.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
